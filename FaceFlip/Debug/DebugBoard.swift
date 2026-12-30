@@ -1,25 +1,20 @@
-#if DEBUG
+#if DEBUG || TESTFLIGHT
 import UIKit
-
-struct DebugPerson: Identifiable {
-    let id: UUID
-    let displayName: String
-    let imageData: Data
-}
 
 /// A ready-made board of 24 generated initials avatars, for playing without
 /// Contacts or Photos. IDs are the same on every launch, so saved games keep working.
 @MainActor
 enum DebugBoard {
-    static let id = stableID(0)
-
-    static let people: [DebugPerson] = names.enumerated().map { index, name in
-        DebugPerson(
-            id: stableID(index + 1),
-            displayName: name,
-            imageData: avatar(for: name, hue: CGFloat(index) / CGFloat(names.count))
-        )
-    }
+    static let board = PlayBoard(
+        id: stableID(0),
+        people: names.enumerated().map { index, name in
+            (
+                id: stableID(index + 1),
+                displayName: name,
+                imageData: avatar(for: name, hue: CGFloat(index) / CGFloat(names.count))
+            )
+        }
+    )
 
     // Includes shared first names, a long name and Hebrew names on purpose.
     private static let names = [

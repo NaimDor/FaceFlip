@@ -38,6 +38,16 @@
                ReferencedContainer = "container:FaceFlip.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FF0000000000000000000035"
+               BuildableName = "FaceFlipUITests.xctest"
+               BlueprintName = "FaceFlipUITests"
+               ReferencedContainer = "container:FaceFlip.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

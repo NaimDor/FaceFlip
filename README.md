@@ -7,7 +7,8 @@ See [SPEC.md](SPEC.md) for the v1 spec and build order.
 
 - `GameEngine/`: game rules as a plain Swift package. No SwiftUI or SwiftData, injectable randomness.
 - `FaceFlip/`: the iOS app (iOS 18+, iPhone, portrait).
-- `FaceFlip/Debug/`: the debug board of 24 generated avatars. Debug builds only.
+- `FaceFlip/Debug/`: the debug board of 24 generated avatars. Debug and TestFlight builds only.
+- `FaceFlipUITests/`: plays a full game through the real screens.
 
 ## Run
 
@@ -18,5 +19,10 @@ Signing & Capabilities, then run on a device.
 
 Press Cmd-U in Xcode, or run `swift test --package-path GameEngine`.
 
-GitHub Actions (`.github/workflows/ios.yml`) builds the app, runs the tests and
-saves simulator screenshots on every push that changes more than Markdown files.
+GitHub Actions (`.github/workflows/ios.yml`) builds the app, runs the tests on
+two simulators and saves screenshots on every push that changes more than Markdown files.
+
+## TestFlight
+
+`.github/workflows/testflight.yml` signs the app and uploads it. The secrets it
+needs are listed at the top of that file.
