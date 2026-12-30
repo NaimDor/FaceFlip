@@ -47,6 +47,10 @@ jobs:
             -destination "id=$SMALL" -destination "id=$LARGE" -derivedDataPath build \
             -resultBundlePath results.xcresult
 
+      - name: Explain test failures
+        if: failure()
+        run: xcrun xcresulttool get test-results summary --path results.xcresult | jq '.testFailures'
+
       - name: Build Release
         if: ${{ !cancelled() }}
         run: |

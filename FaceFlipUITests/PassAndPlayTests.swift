@@ -13,16 +13,8 @@ final class PassAndPlayTests: XCTestCase {
     }
 
     func testFullGame() {
-        app.launch()
-        waitFor(app.buttons["Play"])
-        capture("01-home")
-        app.buttons["Play"].tap()
-        waitFor(app.buttons["Start"])
-        capture("02-setup")
-        app.buttons["Start"].tap()
-
         // First turn: every card is on screen, and cards flip and restore.
-        let first = waitForHandoff()
+        let first = startNewGame()
         XCTAssertFalse(card("Maya").exists, "The cover must hide the board")
         capture("03-handoff")
         reveal(first)
@@ -92,7 +84,36 @@ final class PassAndPlayTests: XCTestCase {
         waitFor(app.buttons["Continue game"])
     }
 
+    func testEndTurnAfterPeeking() {
+        let first = startNewGame()
+        reveal(first)
+        app.buttons["Hold to peek"].press(forDuration: 1)
+        app.buttons["End turn"].tap()
+        XCTAssertNotEqual(waitForHandoff(), first)
+    }
+
+    func testDoubleTapOnEndTurnStopsAtTheCover() {
+        let first = startNewGame()
+        reveal(first)
+        app.buttons["End turn"].doubleTap()
+        XCTAssertNotEqual(waitForHandoff(), first)
+    }
+
     // MARK: Helpers
+
+    /// Starts a new game, even if an earlier test left one in progress.
+    private func startNewGame() -> String {
+        app.launch()
+        if app.buttons["Home"].waitForExistence(timeout: 3) { app.buttons["Home"].tap() }
+        let play = app.buttons["Play"]
+        let newGame = app.buttons["New game"]
+        capture("01-home")
+        if play.exists { play.tap() } else { newGame.tap() }
+        waitFor(app.buttons["Start"])
+        capture("02-setup")
+        app.buttons["Start"].tap()
+        return waitForHandoff()
+    }
 
     private func card(_ name: String) -> XCUIElement { app.buttons[name] }
 
