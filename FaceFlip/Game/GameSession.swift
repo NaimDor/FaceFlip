@@ -68,12 +68,14 @@ final class GameSession {
     }
 
     func endTurn() {
-        isCovered = true
         act { try $0.endTurn() }
+        isCovered = true
     }
 
+    /// Ignores actions while the cover is up. A quick second tap can arrive
+    /// before the screen updates, and would otherwise end the next turn too.
     private func act(_ action: (inout Game) throws -> Void) {
-        guard var next = game else { return }
+        guard !isCovered, var next = game, !next.isOver else { return }
         do {
             try action(&next)
             game = next
