@@ -8,16 +8,24 @@
 
 /* Begin PBXBuildFile section */
 		FF0000000000000000000001 /* GameEngine in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000010 /* GameEngine */; };
+		FF0000000000000000000020 /* GameEngine in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000021 /* GameEngine */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		FF0000000000000000000002 /* FaceFlip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FaceFlip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF0000000000000000000022 /* GameEngineTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GameEngineTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		FF0000000000000000000003 /* FaceFlip */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = FaceFlip;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000023 /* GameEngineTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = GameEngineTests;
+			path = GameEngine/Tests/GameEngineTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -31,6 +39,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FF0000000000000000000024 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF0000000000000000000020 /* GameEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -38,6 +54,7 @@
 			isa = PBXGroup;
 			children = (
 				FF0000000000000000000003 /* FaceFlip */,
+				FF0000000000000000000023 /* GameEngineTests */,
 				FF0000000000000000000006 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -46,6 +63,7 @@
 			isa = PBXGroup;
 			children = (
 				FF0000000000000000000002 /* FaceFlip.app */,
+				FF0000000000000000000022 /* GameEngineTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -76,6 +94,28 @@
 			productReference = FF0000000000000000000002 /* FaceFlip.app */;
 			productType = "com.apple.product-type.application";
 		};
+		FF0000000000000000000026 /* GameEngineTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF0000000000000000000027 /* Build configuration list for PBXNativeTarget "GameEngineTests" */;
+			buildPhases = (
+				FF0000000000000000000025 /* Sources */,
+				FF0000000000000000000024 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				FF0000000000000000000023 /* GameEngineTests */,
+			);
+			name = GameEngineTests;
+			packageProductDependencies = (
+				FF0000000000000000000021 /* GameEngine */,
+			);
+			productName = GameEngineTests;
+			productReference = FF0000000000000000000022 /* GameEngineTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -87,6 +127,9 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					FF0000000000000000000007 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					FF0000000000000000000026 = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -109,6 +152,7 @@
 			projectRoot = "";
 			targets = (
 				FF0000000000000000000007 /* FaceFlip */,
+				FF0000000000000000000026 /* GameEngineTests */,
 			);
 		};
 /* End PBXProject section */
@@ -125,6 +169,13 @@
 
 /* Begin PBXSourcesBuildPhase section */
 		FF0000000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF0000000000000000000025 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -216,6 +267,30 @@
 			};
 			name = Release;
 		};
+		FF0000000000000000000028 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.naimdor.faceflip.GameEngineTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FF0000000000000000000029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.naimdor.faceflip.GameEngineTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -237,6 +312,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		FF0000000000000000000027 /* Build configuration list for PBXNativeTarget "GameEngineTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF0000000000000000000028 /* Debug */,
+				FF0000000000000000000029 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -248,6 +332,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		FF0000000000000000000010 /* GameEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GameEngine;
+		};
+		FF0000000000000000000021 /* GameEngine */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GameEngine;
 		};

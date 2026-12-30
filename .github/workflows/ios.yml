@@ -31,17 +31,24 @@ jobs:
           echo "SMALL=$(xcrun simctl create small com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$runtime")" >> "$GITHUB_ENV"
           echo "LARGE=$(xcrun simctl create large com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max "$runtime")" >> "$GITHUB_ENV"
 
-      - name: Build and test
+      - name: Build Debug
         run: |
-          xcodebuild test -project FaceFlip.xcodeproj -scheme FaceFlip \
+          xcodebuild build-for-testing -quiet -project FaceFlip.xcodeproj -scheme FaceFlip \
             -destination "id=$SMALL" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
 
+      - name: Test
+        run: |
+          xcodebuild test-without-building -project FaceFlip.xcodeproj -scheme FaceFlip \
+            -destination "id=$SMALL" -derivedDataPath build
+
       - name: Build Release
+        if: ${{ !cancelled() }}
         run: |
           xcodebuild build -quiet -project FaceFlip.xcodeproj -scheme FaceFlip -configuration Release \
             -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
 
       - name: Take screenshots
+        if: ${{ !cancelled() }}
         run: |
           for name in small large; do
             xcrun simctl bootstatus "$name" -b
@@ -52,6 +59,7 @@ jobs:
           done
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: screenshots
           path: screenshots

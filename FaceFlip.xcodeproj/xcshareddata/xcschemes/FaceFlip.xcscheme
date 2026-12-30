@@ -32,10 +32,10 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "GameEngineTests"
-               BuildableName = "GameEngineTests"
+               BlueprintIdentifier = "FF0000000000000000000026"
+               BuildableName = "GameEngineTests.xctest"
                BlueprintName = "GameEngineTests"
-               ReferencedContainer = "container:GameEngine">
+               ReferencedContainer = "container:FaceFlip.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
