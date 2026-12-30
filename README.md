@@ -17,3 +17,6 @@ Signing & Capabilities, then run on a device.
 ## Test
 
 Press Cmd-U in Xcode, or run `swift test --package-path GameEngine`.
+
+GitHub Actions (`.github/workflows/ios.yml`) builds the app, runs the tests and
+saves simulator screenshots on every push that changes more than Markdown files.
