@@ -4,7 +4,7 @@ name: TestFlight
 # Start it from GitHub > Actions > TestFlight > Run workflow.
 #
 # Required repository secrets (Settings > Secrets and variables > Actions):
-#   APPLE_TEAM_ID                  10-character Team ID
+#   APPLE_TEAM_ID                  10-character Team ID (a repository variable works too)
 #   APP_STORE_CONNECT_KEY_ID       App Store Connect API key ID (Admin role, for cloud signing)
 #   APP_STORE_CONNECT_ISSUER_ID    App Store Connect API issuer ID
 #   APP_STORE_CONNECT_KEY_P8       Contents of the AuthKey_XXXX.p8 file
@@ -24,7 +24,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 30
     env:
-      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      TEAM: ${{ secrets.APPLE_TEAM_ID || vars.APPLE_TEAM_ID }}
       KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
       ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
     steps:
