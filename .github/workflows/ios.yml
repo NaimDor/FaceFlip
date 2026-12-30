@@ -1,0 +1,69 @@
+name: iOS
+
+on:
+  push:
+    branches: ["**"]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select the newest Xcode 26
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+
+      # The smallest screen on the oldest supported iOS, and the largest on the newest.
+      - name: Create simulators
+        run: |
+          xcodebuild -version
+          runtime() {
+            xcrun simctl list runtimes -j | jq -r --arg v "$1" '[.runtimes[] | select(.isAvailable and .platform == "iOS" and (.version | startswith($v)))] | last | .identifier'
+          }
+          types=com.apple.CoreSimulator.SimDeviceType
+          echo "SMALL=$(xcrun simctl create small $types.iPhone-SE-3rd-generation "$(runtime 18.)")" >> "$GITHUB_ENV"
+          echo "LARGE=$(xcrun simctl create large $types.iPhone-16-Pro-Max "$(runtime 26.)")" >> "$GITHUB_ENV"
+
+      - name: Build Debug
+        run: |
+          xcodebuild build-for-testing -quiet -project FaceFlip.xcodeproj -scheme FaceFlip \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+      - name: Test
+        run: |
+          xcodebuild test-without-building -project FaceFlip.xcodeproj -scheme FaceFlip \
+            -destination "id=$SMALL" -destination "id=$LARGE" -derivedDataPath build \
+            -resultBundlePath results.xcresult
+
+      - name: Explain test failures
+        if: failure()
+        run: xcrun xcresulttool get test-results summary --path results.xcresult | jq '.testFailures'
+
+      - name: Build Release
+        if: ${{ !cancelled() }}
+        run: |
+          xcodebuild build -quiet -project FaceFlip.xcodeproj -scheme FaceFlip -configuration Release \
+            -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+      - name: Export screenshots
+        if: ${{ !cancelled() }}
+        run: xcrun xcresulttool export attachments --path results.xcresult --output-path screenshots
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: screenshots
+          path: screenshots
+          retention-days: 14

@@ -1,0 +1,65 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ guessed right." : {
+      "comment" : "Result screen. The argument is a player's name."
+    },
+    "%@ guessed wrong." : {
+      "comment" : "Result screen. The argument is a player's name."
+    },
+    "%@ had" : {
+      "comment" : "Result screen, above that player's secret person. The argument is a player's name."
+    },
+    "%@ wins!" : {
+      "comment" : "Result screen title. The argument is a player's name."
+    },
+    "%@'s turn" : {
+      "comment" : "Title above the board. The argument is a player's name."
+    },
+    "Cancel" : {},
+    "Continue game" : {},
+    "Down" : {
+      "comment" : "VoiceOver state of a card that has been flipped down."
+    },
+    "End turn" : {},
+    "Guess" : {
+      "comment" : "Button that starts or confirms the final guess."
+    },
+    "Guess %@?" : {
+      "comment" : "Confirmation title. The argument is the name on a card."
+    },
+    "Find out who the other player is hiding." : {
+      "comment" : "Home screen subtitle."
+    },
+    "Hold to peek" : {
+      "comment" : "Button that shows the player's own secret person while held."
+    },
+    "Home" : {
+      "comment" : "Button that returns to the home screen."
+    },
+    "I'm %@" : {
+      "comment" : "Button that reveals the board to the named player."
+    },
+    "If you're wrong, you lose the game." : {},
+    "New game" : {},
+    "Pass the phone to %@" : {
+      "comment" : "Screen between turns. The argument is a player's name."
+    },
+    "Play" : {},
+    "Player 1" : {},
+    "Player 2" : {},
+    "Rematch" : {},
+    "Shows your secret person while you hold." : {
+      "comment" : "VoiceOver hint for the peek button."
+    },
+    "Start" : {},
+    "Tap the person you want to guess" : {},
+    "The app picks who goes first." : {},
+    "Up" : {
+      "comment" : "VoiceOver state of a card that is face up."
+    },
+    "Who is playing?" : {},
+    "Your secret person" : {}
+  },
+  "version" : "1.0"
+}
